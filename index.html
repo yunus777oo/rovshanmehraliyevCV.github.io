@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROVSHAN MEHRALIYEV - Professional Motorman (Oiler)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d3748;
+            --accent: #e53e3e;
+            --accent-light: #fed7d7;
+            --text: #2d3748;
+            --text-light: #718096;
+            --background: #f7fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+            color: var(--text);
+            line-height: 1.6;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            padding: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-btn {
+            background: none;
+            border: 2px solid transparent;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .lang-btn:hover {
+            transform: scale(1.05);
+            background: var(--accent-light);
+        }
+
+        .lang-btn.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Header */
+        .professional-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .professional-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), #f6ad55, var(--accent));
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            border: 4px solid white;
+            object-fit: cover;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .header-text {
+            text-align: left;
+            max-width: 600px;
+        }
+
+        .captain-name {
+            font-size: 2.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .rank {
+            font-size: 1.4em;
+            color: #cbd5e0;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .professional-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--accent) 0%, #c53030 100%);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+        }
+
+        .professional-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(229, 62, 62, 0.4);
+        }
+
+        /* Navigation */
+        .professional-navigation {
+            background: var(--secondary);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            padding: 15px;
+        }
+
+        .nav-container li {
+            margin: 0 5px;
+        }
+
+        .nav-container a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            font-weight: 500;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-container a:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Sections */
+        .content-section {
+            background: var(--white);
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 12px;
+            border-left: 6px solid var(--accent);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: "▸";
+            color: var(--accent);
+            font-size: 1.2em;
+        }
+
+        /* Personal Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: var(--background);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .info-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Certificates */
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .certificate-card {
+            background: linear-gradient(135deg, var(--white) 0%, var(--background) 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .certificate-card h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        .certificate-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .validity {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .certificate-number {
+            color: var(--text-light);
+            font-size: 0.85em;
+        }
+
+        /* Experience */
+        .experience-timeline {
+            margin-top: 25px;
+        }
+
+        .timeline-item {
+            background: var(--background);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent);
+            position: relative;
+        }
+
+        .vessel-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .vessel-name {
+            color: var(--primary);
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .vessel-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        /* Languages */
+        .language-levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .language-item {
+            background: var(--background);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .language-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .language-level {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Documents */
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .document-item {
+            background: var(--background);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        /* Emergency Contact */
+        .emergency-contact {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        .professional-footer {
+            background: var(--secondary);
+            color: #cbd5e0;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-text {
+                text-align: center;
+            }
+            
+            .captain-name {
+                font-size: 2.2em;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .certificate-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-selector {
+                top: 10px;
+                right: 10px;
+            }
+            
+            .content-section {
+                padding: 25px;
+            }
+        }
+
+        /* Language Content */
+        .lang-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .lang-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <button class="lang-btn active" data-lang="en">🇬🇧 ENGLISH</button>
+        <button class="lang-btn" data-lang="ru">🇷🇺 РУССКИЙ</button>
+    </div>
+
+    <!-- ENGLISH CONTENT -->
+    <div id="content-en" class="lang-content active">
+        <!-- Header -->
+        <header class="professional-header">
+            <div class="container">
+                <div class="header-content">
+                    <img src="profile.jpg" alt="Rovshan Meheraliyev" class="profile-photo">
+                    <div class="header-text">
+                        <h1 class="captain-name">ROVSHAN MEHRALIYEV</h1>
+                        <div class="rank">MOTORMAN (OILER) | ENGINE ROOM RATING</div>
+                        <p style="margin-bottom: 20px; color: #e2e8f0; font-size: 1.1em;">
+                            Experienced and Certified Motorman with comprehensive training in engine room operations, machinery maintenance, and safety procedures. All STCW certificates valid and up to date.
+                        </p>
+                        <div class="header-buttons">
+                            <a href="#contact" class="professional-button">📞 EMERGENCY CONTACT</a>
+                            <a href="#certificates" class="professional-button">📜 CERTIFICATES</a>
+                            <a href="#documents" class="professional-button">📄 DOCUMENTS</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="professional-navigation">
+            <div class="container">
+                <ul class="nav-container">
+                    <li><a href="#personal">👤 PERSONAL INFO</a></li>
+                    <li><a href="#certificates">📋 CERTIFICATES</a></li>
+                    <li><a href="#experience">🚢 EXPERIENCE</a></li>
+                    <li><a href="#education">🎓 EDUCATION</a></li>
+                    <li><a href="#languages">🌐 LANGUAGES</a></li>
+                    <li><a href="#documents">📄 DOCUMENTS</a></li>
+                    <li><a href="#contact">📞 CONTACT</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container">
+            <!-- Personal Information -->
+            <section id="personal" class="content-section">
+                <h2 class="section-title">PERSONAL INFORMATION</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>🎯 Personal Details</h4>
+                        <p><strong>Date of Birth:</strong> 06.04.1989</p>
+                        <p><strong>Nationality:</strong> Azerbaijani</p>
+                        <p><strong>Place of Birth:</strong> Astara, Azerbaijan</p>
+                        <p><strong>Marital Status:</strong> Married</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>📏 Physical Characteristics</h4>
+                        <p><strong>Height:</strong> 187 cm</p>
+                        <p><strong>Weight:</strong> 80 kg</p>
+                        <p><strong>Eyes:</strong> Brown</p>
+                        <p><strong>Safety Shoes:</strong> Size 45</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>📍 Contact Information</h4>
+                        <p><strong>Mobile:</strong> +994 51 346 16 43</p>
+                        <p><strong>Email:</strong> muhammedsonyolcu@gmail.com</p>
+                        <p><strong>Address:</strong> Azerbaijan, Astara</p>
+                        <p><strong>Airport:</strong> Heydar Aliyev, Baku</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certificates -->
+            <section id="certificates" class="content-section">
+                <h2 class="section-title">PROFESSIONAL CERTIFICATES</h2>
+                
+                <div class="certificate-grid">
+                    <div class="certificate-card">
+                        <h4>🛡️ STCW Basic Safety Training</h4>
+                        <p>Comprehensive safety training including personal survival techniques, fire prevention, elementary first aid, and personal safety.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 27.12.2022 - 19.12.2027</span>
+                            <span class="certificate-number">SO-6006-22</span>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <h4>⚙️ Rating Forming Part of Engine Room Watch</h4>
+                        <p>Certificate of Competency for engine room watch duties and machinery operations.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 24.05.2023 - Unlimited</span>
+                            <span class="certificate-number">1276/23</span>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <h4>🛢️ Oil and Chemical Tanker Operations</h4>
+                        <p>Basic training and qualifications for oil and chemical tanker cargo operations.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 06.01.2023 - 06.01.2028</span>
+                            <span class="certificate-number">SA-0038-23</span>
+                        </div>
+                    </div>
+
+                    <div class="certificate-card">
+                        <h4>🚤 Proficiency in Survival Craft</h4>
+                        <p>Training for proficiency in survival craft and rescue boats other than fast rescue boats.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 26.12.2022 - 26.12.2027</span>
+                            <span class="certificate-number">SL-4195-22</span>
+                        </div>
+                    </div>
+
+                    <div class="certificate-card">
+                        <h4>🏢 International Safety Management</h4>
+                        <p>ISM Code training for safe management and operation of ships.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 22.12.2022 - 22.12.2027</span>
+                            <span class="certificate-number">SP-3777-22</span>
+                        </div>
+                    </div>
+
+                    <div class="certificate-card">
+                        <h4>🔒 Ship Security Training</h4>
+                        <p>Security awareness and designated security duties training.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 30.12.2022 - 28.12.2027</span>
+                            <span class="certificate-number">SH-2599-22</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" class="content-section">
+                <h2 class="section-title">SEA EXPERIENCE</h2>
+                
+                <div class="experience-timeline">
+                    <div class="timeline-item">
+                        <div class="vessel-header">
+                            <div class="vessel-name">MV AURELIA</div>
+                            <div class="vessel-period">26.07.2024 - 30.04.2025</div>
+                        </div>
+                        
+                        <div class="vessel-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Vessel Type</span>
+                                <span>Container Ship</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Flag</span>
+                                <span>Cameroon</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Company</span>
+                                <span>ALESTA RORO GEMI ACENTELIGI</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Position</span>
+                                <span>OILER (Motorman)</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">GRT</span>
+                                <span>3999</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">DWT</span>
+                                <span>5271</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Navigation Area</span>
+                                <span>A1-A2-A3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section id="education" class="content-section">
+                <h2 class="section-title">EDUCATION & TRAINING</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>🎓 Professional Education</h4>
+                        <p><strong>Institution:</strong> "KASPIAN EDUCATION CENTRE" LLC</p>
+                        <p><strong>Course:</strong> Rating Forming Part of Engine Room Watch</p>
+                        <p><strong>Period:</strong> 27.09.2022 - 30.03.2023</p>
+                        <p><strong>Location:</strong> Baku, Azerbaijan</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>📜 Seafarer Documents</h4>
+                        <p><strong>Seafarer's ID:</strong> AZE 028845 (Valid until 02.06.2028)</p>
+                        <p><strong>Seaman's Record Book:</strong> DQK 023977</p>
+                        <p><strong>Passport:</strong> C03171525 (Valid until 16.06.2033)</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>🏥 Medical Certificates</h4>
+                        <p><strong>Medical Certificate:</strong> Valid until 24.07.2026</p>
+                        <p><strong>Last Examination:</strong> 24.07.2024</p>
+                        <p><strong>Clinic:</strong> Baku Medica Plaza</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Languages -->
+            <section id="languages" class="content-section">
+                <h2 class="section-title">LANGUAGE PROFICIENCY</h2>
+                
+                <div class="language-levels">
+                    <div class="language-item">
+                        <div class="language-name">Azerbaijani</div>
+                        <div class="language-level">🌟 NATIVE (C2)</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name">Turkish</div>
+                        <div class="language-level">🌟 ADVANCED (C2)</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name">Russian</div>
+                        <div class="language-level">📡 UPPER INTERMEDIATE (C1)</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name">English</div>
+                        <div class="language-level">📻 BEGINNER (A1)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Documents -->
+            <section id="documents" class="content-section">
+                <h2 class="section-title">OFFICIAL DOCUMENTS</h2>
+                
+                <div class="documents-grid">
+                    <div class="document-item">
+                        <h4>📘 Passport</h4>
+                        <p><strong>Number:</strong> C03171525</p>
+                        <p><strong>Issued:</strong> 17.06.2023</p>
+                        <p><strong>Expires:</strong> 16.06.2033</p>
+                        <p><strong>Place:</strong> Azerbaijan</p>
+                    </div>
+                    
+                    <div class="document-item">
+                        <h4>📗 Seafarer's ID</h4>
+                        <p><strong>Number:</strong> AZE 028845</p>
+                        <p><strong>Issued:</strong> 02.06.2023</p>
+                        <p><strong>Expires:</strong> 02.06.2028</p>
+                        <p><strong>Authority:</strong> State Maritime Agency</p>
+                    </div>
+                    
+                    <div class="document-item">
+                        <h4>📙 Seaman's Record Book</h4>
+                        <p><strong>Number:</strong> DQK 023977</p>
+                        <p><strong>Issued:</strong> 02.06.2023</p>
+                        <p><strong>Expires:</strong> 02.06.2028</p>
+                    </div>
+                    
+                    <div class="document-item">
+                        <h4>🏥 Medical Certificate</h4>
+                        <p><strong>Issued:</strong> 24.07.2024</p>
+                        <p><strong>Expires:</strong> 24.07.2026</p>
+                        <p><strong>Clinic:</strong> Baku Medica Plaza</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="content-section">
+                <h2 class="section-title">CONTACT INFORMATION</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>📞 Primary Contact</h4>
+                        <p><strong>Mobile:</strong> +994 51 346 16 43</p>
+                        <p><strong>Email:</strong> muhammedsonyolcu@gmail.com</p>
+                        <p><strong>Address:</strong> Azerbaijan, Astara</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>📍 Location Details</h4>
+                        <p><strong>Home Port:</strong> Astara, Azerbaijan</p>
+                        <p><strong>Nearest Airport:</strong> Heydar Aliyev, Baku</p>
+                        <p><strong>Travel Documents:</strong> Ready for immediate deployment</p>
+                    </div>
+                </div>
+
+                <div class="emergency-contact">
+                    <h3 style="color: white; margin-bottom: 20px;">🚨 EMERGENCY CONTACT</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                        <div>
+                            <strong>Next of Kin:</strong><br>
+                            MEHRALIYEV. E
+                        </div>
+                        <div>
+                            <strong>Relationship:</strong><br>
+                            Father/Relative
+                        </div>
+                        <div>
+                            <strong>Emergency Phone:</strong><br>
+                            +994 50 994 45 45
+                        </div>
+                        <div>
+                            <strong>Address:</strong><br>
+                            Azerbaijan
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="professional-footer">
+            <div class="container">
+                <div style="font-size: 1.4em; margin-bottom: 15px; color: white;">
+                    ⚓ ROVSHAN MEHRALIYEV ⚓
+                </div>
+                <p style="margin-bottom: 10px; font-size: 1.1em;">Professional Motorman (Oiler) | Engine Room Specialist</p>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #a0aec0;">
+                    📧 muhammedsonyolcu@gmail.com | 📞 +994 51 346 16 43
+                </p>
+                <p style="margin-top: 20px; font-size: 0.8em; color: #718096;">
+                    © 2025 Rovshan Meheraliyev - All certificates and documents are verified and up to date
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- RUSSIAN CONTENT -->
+    <div id="content-ru" class="lang-content">
+        <!-- Header -->
+        <header class="professional-header">
+            <div class="container">
+                <div class="header-content">
+                    <img src="profile.jpg" alt="Ровшан Мехралиев" class="profile-photo">
+                    <div class="header-text">
+                        <h1 class="captain-name">РОВШАН МЕХРАЛИЕВ</h1>
+                        <div class="rank">МОТОРИСТ (МАСЛЕНЩИК) | МАШИННОЕ ОТДЕЛЕНИЕ</div>
+                        <p style="margin-bottom: 20px; color: #e2e8f0; font-size: 1.1em;">
+                            Опытный и сертифицированный моторист с комплексной подготовкой в области эксплуатации машинного отделения, технического обслуживания и процедур безопасности. Все сертификаты STCW действительны и актуальны.
+                        </p>
+                        <div class="header-buttons">
+                            <a href="#contact" class="professional-button">📞 ЭКСТРЕННАЯ СВЯЗЬ</a>
+                            <a href="#certificates" class="professional-button">📜 СЕРТИФИКАТЫ</a>
+                            <a href="#documents" class="professional-button">📄 ДОКУМЕНТЫ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="professional-navigation">
+            <div class="container">
+                <ul class="nav-container">
+                    <li><a href="#personal">👤 ЛИЧНАЯ ИНФОРМАЦИЯ</a></li>
+                    <li><a href="#certificates">📋 СЕРТИФИКАТЫ</a></li>
+                    <li><a href="#experience">🚢 ОПЫТ РАБОТЫ</a></li>
+                    <li><a href="#education">🎓 ОБРАЗОВАНИЕ</a></li>
+                    <li><a href="#languages">🌐 ЯЗЫКИ</a></li>
+                    <li><a href="#documents">📄 ДОКУМЕНТЫ</a></li>
+                    <li><a href="#contact">📞 КОНТАКТЫ</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container">
+            <!-- Personal Information -->
+            <section id="personal" class="content-section">
+                <h2 class="section-title">ЛИЧНАЯ ИНФОРМАЦИЯ</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>🎯 Личные данные</h4>
+                        <p><strong>Дата рождения:</strong> 06.04.1989</p>
+                        <p><strong>Гражданство:</strong> Азербайджанское</p>
+                        <p><strong>Место рождения:</strong> Астара, Азербайджан</p>
+                        <p><strong>Семейное положение:</strong> Женат</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>📏 Физические данные</h4>
+                        <p><strong>Рост:</strong> 187 см</p>
+                        <p><strong>Вес:</strong> 80 кг</p>
+                        <p><strong>Цвет глаз:</strong> Карие</p>
+                        <p><strong>Размер обуви:</strong> 45</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>📍 Контактная информация</h4>
+                        <p><strong>Телефон:</strong> +994 51 346 16 43</p>
+                        <p><strong>Email:</strong> muhammedsonyolcu@gmail.com</p>
+                        <p><strong>Адрес:</strong> Азербайджан, Астара</p>
+                        <p><strong>Аэропорт:</strong> Гейдар Алиев, Баку</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certificates -->
+            <section id="certificates" class="content-section">
+                <h2 class="section-title">ПРОФЕССИОНАЛЬНЫЕ СЕРТИФИКАТЫ</h2>
+                
+                <div class="certificate-grid">
+                    <div class="certificate-card">
+                        <h4>🛡️ Базовое обучение безопасности STCW</h4>
+                        <p>Комплексное обучение безопасности, включая технику выживания, противопожарную безопасность, первую помощь и личную безопасность.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 27.12.2022 - 19.12.2027</span>
+                            <span class="certificate-number">SO-6006-22</span>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <h4>⚙️ Моторист машинного отделения</h4>
+                        <p>Сертификат компетентности для вахтенной службы в машинном отделении и эксплуатации механизмов.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 24.05.2023 - Бессрочно</span>
+                            <span class="certificate-number">1276/23</span>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <h4>🛢️ Операции танкеров</h4>
+                        <p>Базовое обучение и квалификация для операций с грузом нефтяных и химических танкеров.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 06.01.2023 - 06.01.2028</span>
+                            <span class="certificate-number">SA-0038-23</span>
+                        </div>
+                    </div>
+
+                    <div class="certificate-card">
+                        <h4>🚤 Навыки выживания в спасательных шлюпках</h4>
+                        <p>Обучение навыкам выживания в спасательных шлюпках и плотах.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 26.12.2022 - 26.12.2027</span>
+                            <span class="certificate-number">SL-4195-22</span>
+                        </div>
+                    </div>
+
+                    <div class="certificate-card">
+                        <h4>🏢 Международный кодекс по безопасности</h4>
+                        <p>Обучение по Кодексу УБ для безопасного управления и эксплуатации судов.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 22.12.2022 - 22.12.2027</span>
+                            <span class="certificate-number">SP-3777-22</span>
+                        </div>
+                    </div>
+
+                    <div class="certificate-card">
+                        <h4>🔒 Обучение безопасности судна</h4>
+                        <p>Обучение осведомленности о безопасности и обязанностям по безопасности.</p>
+                        <div class="certificate-meta">
+                            <span class="validity">📅 30.12.2022 - 28.12.2027</span>
+                            <span class="certificate-number">SH-2599-22</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" class="content-section">
+                <h2 class="section-title">МОРСКОЙ ОПЫТ</h2>
+                
+                <div class="experience-timeline">
+                    <div class="timeline-item">
+                        <div class="vessel-header">
+                            <div class="vessel-name">MV AURELIA</div>
+                            <div class="vessel-period">26.07.2024 - 30.04.2025</div>
+                        </div>
+                        
+                        <div class="vessel-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Тип судна</span>
+                                <span>Контейнеровоз</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Флаг</span>
+                                <span>Камерун</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Компания</span>
+                                <span>ALESTA RORO GEMI ACENTELIGI</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Должность</span>
+                                <span>Масленщик (Моторист)</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">GRT</span>
+                                <span>3999</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">DWT</span>
+                                <span>5271</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Район плавания</span>
+                                <span>A1-A2-A3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section id="education" class="content-section">
+                <h2 class="section-title">ОБРАЗОВАНИЕ И ПОДГОТОВКА</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>🎓 Профессиональное образование</h4>
+                        <p><strong>Учреждение:</strong> "KASPIAN EDUCATION CENTRE" LLC</p>
+                        <p><strong>Курс:</strong> Моторист машинного отделения</p>
+                        <p><strong>Период:</strong> 27.09.2022 - 30.03.2023</p>
+                        <p><strong>Место:</strong> Баку, Азербайджан</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>📜 Документы моряка</h4>
+                        <p><strong>Удостоверение личности:</strong> AZE 028845 (действует до 02.06.2028)</p>
+                        <p><strong>Матросская книжка:</strong> DQK 023977</p>
+                        <p><strong>Паспорт:</strong> C03171525 (действует до 16.06.2033)</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>🏥 Медицинские сертификаты</h4>
+                        <p><strong>Медицинский сертификат:</strong> Действует до 24.07.2026</p>
+                        <p><strong>Последний осмотр:</strong> 24.07.2024</p>
+                        <p><strong>Клиника:</strong> Baku Medica Plaza</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Languages -->
+            <section id="languages" class="content-section">
+                <h2 class="section-title">ЗНАНИЕ ЯЗЫКОВ</h2>
+                
+                <div class="language-levels">
+                    <div class="language-item">
+                        <div class="language-name">Азербайджанский</div>
+                        <div class="language-level">🌟 РОДНОЙ (C2)</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name">Турецкий</div>
+                        <div class="language-level">🌟 ПРОДВИНУТЫЙ (C2)</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name">Русский</div>
+                        <div class="language-level">📡 ПРОДВИНУТЫЙ (C1)</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name">Английский</div>
+                        <div class="language-level">📻 НАЧАЛЬНЫЙ (A1)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Documents -->
+            <section id="documents" class="content-section">
+                <h2 class="section-title">ОФИЦИАЛЬНЫЕ ДОКУМЕНТЫ</h2>
+                
+                <div class="documents-grid">
+                    <div class="document-item">
+                        <h4>📘 Паспорт</h4>
+                        <p><strong>Номер:</strong> C03171525</p>
+                        <p><strong>Выдан:</strong> 17.06.2023</p>
+                        <p><strong>Действует до:</strong> 16.06.2033</p>
+                        <p><strong>Место выдачи:</strong> Азербайджан</p>
+                    </div>
+                    
+                    <div class="document-item">
+                        <h4>📗 Удостоверение личности моряка</h4>
+                        <p><strong>Номер:</strong> AZE 028845</p>
+                        <p><strong>Выдано:</strong> 02.06.2023</p>
+                        <p><strong>Действует до:</strong> 02.06.2028</p>
+                        <p><strong>Орган:</strong> Государственное морское агентство</p>
+                    </div>
+                    
+                    <div class="document-item">
+                        <h4>📙 Матросская книжка</h4>
+                        <p><strong>Номер:</strong> DQK 023977</p>
+                        <p><strong>Выдана:</strong> 02.06.2023</p>
+                        <p><strong>Действует до:</strong> 02.06.2028</p>
+                    </div>
+                    
+                    <div class="document-item">
+                        <h4>🏥 Медицинский сертификат</h4>
+                        <p><strong>Выдан:</strong> 24.07.2024</p>
+                        <p><strong>Действует до:</strong> 24.07.2026</p>
+                        <p><strong>Клиника:</strong> Baku Medica Plaza</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="content-section">
+                <h2 class="section-title">КОНТАКТНАЯ ИНФОРМАЦИЯ</h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>📞 Основной контакт</h4>
+                        <p><strong>Телефон:</strong> +994 51 346 16 43</p>
+                        <p><strong>Email:</strong> muhammedsonyolcu@gmail.com</p>
+                        <p><strong>Адрес:</strong> Азербайджан, Астара</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>📍 Детали местоположения</h4>
+                        <p><strong>Домашний порт:</strong> Астара, Азербайджан</p>
+                        <p><strong>Ближайший аэропорт:</strong> Гейдар Алиев, Баку</p>
+                        <p><strong>Документы:</strong> Готов к немедленному трудоустройству</p>
+                    </div>
+                </div>
+
+                <div class="emergency-contact">
+                    <h3 style="color: white; margin-bottom: 20px;">🚨 ЭКСТРЕННАЯ СВЯЗЬ</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                        <div>
+                            <strong>Ближайший родственник:</strong><br>
+                            МЕХРАЛИЕВ. Е
+                        </div>
+                        <div>
+                            <strong>Отношение:</strong><br>
+                            Отец/Родственник
+                        </div>
+                        <div>
+                            <strong>Экстренный телефон:</strong><br>
+                            +994 50 994 45 45
+                        </div>
+                        <div>
+                            <strong>Адрес:</strong><br>
+                            Азербайджан
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="professional-footer">
+            <div class="container">
+                <div style="font-size: 1.4em; margin-bottom: 15px; color: white;">
+                    ⚓ РОВШАН МЕХРАЛИЕВ ⚓
+                </div>
+                <p style="margin-bottom: 10px; font-size: 1.1em;">Профессиональный моторист (масленщик) | Специалист машинного отделения</p>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #a0aec0;">
+                    📧 muhammedsonyolcu@gmail.com | 📞 +994 51 346 16 43
+                </p>
+                <p style="margin-top: 20px; font-size: 0.8em; color: #718096;">
+                    © 2025 Ровшан Мехралиев - Все сертификаты и документы проверены и актуальны
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Language switching function
+        function changeLanguage(lang) {
+            // Hide all content
+            document.querySelectorAll('.lang-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected language
+            document.getElementById('content-' + lang).classList.add('active');
+            
+            // Update buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Button event listeners
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                changeLanguage(this.dataset.lang);
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Hover effects
+        document.querySelectorAll('.certificate-card, .info-card').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
